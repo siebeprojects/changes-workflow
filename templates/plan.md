@@ -2,7 +2,7 @@
 
 <How it is built, so a developer or an agent knows what must exist. Remove this line.>
 
-**Proposal:** [proposal.md](./proposal.md)
+<**Proposal:** [proposal.md](./proposal.md), or **Problem:** [problem.md](./problem.md): keep the one this change has>
 **Specification:** [spec.md](./spec.md)
 
 ## Approach

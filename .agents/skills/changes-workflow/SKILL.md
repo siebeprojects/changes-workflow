@@ -1,22 +1,22 @@
 ---
 name: changes-workflow
-description: Plan a small change (proposal, specification, technical plan, QA plan, tasks), build it one task at a time, or review it before merging. Use when starting, planning, building or reviewing a feature, bug fix or refactoring that is documented in a change folder.
+description: Specify a small change (proposal or problem, specification), plan it (technical plan, QA plan, tasks), build and test it one task at a time, or review it before merging. Use when starting, specifying, planning, building or reviewing a feature, bug fix or refactoring that is documented in a change folder.
 ---
 
 # Changes workflow
 
 ## Where things are
 
-`.changes-workflow/` at the repository root:
+`.changes-workflow/` at the repository root holds:
 
-- `config.yml`: `store:` holds a folder for each change, and `repository:` is this repository's subfolder in each change.
+- `config.yml`: `store:` is the folder with a folder for each change, and `repository:` is this repository's subfolder in each change.
 - `templates/`: the document templates.
 
 No such folder: this repository doesn't use the workflow. Stop and say it has to be installed first.
 
 ```
 <store>/fix-short-name/
-├── proposal.md     why and what
+├── proposal.md     why we want it, or problem.md: what goes wrong, and its cause
 ├── spec.md         acceptance criteria and requirements
 ├── plan.md         what must exist, and the decisions
 └── <repository>/   one per repository where the change is built
@@ -28,9 +28,9 @@ The type is `feat`, `fix`, `refactor`, `perf`, `test`, `docs` or `chore`. The fo
 
 When a change folder is missing, the store probably has another branch checked out: say so, and don't create it.
 
-## Steps
+## How to work
 
-- Plan a change: [planning.md](planning.md)
-- Write its documents: [writing.md](writing.md)
-- Build it: [implementing.md](implementing.md)
-- Review it: [reviewing.md](reviewing.md)
+- The steps of a change, from specifying to sign-off: [workflow.md](workflow.md)
+- Writing the documents: [writing.md](writing.md)
+- Writing code: [code.md](code.md)
+- Writing tests: [testing.md](testing.md)

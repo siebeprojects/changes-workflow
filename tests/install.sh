@@ -58,11 +58,21 @@ printf '# Rules\n\n<!-- changes-workflow:start -->\n## Change documentation\n- O
 ok "old block replaced" '! grep -q "OLD RULE" "$T/old/AGENTS.md" && grep -q "## Changes workflow" "$T/old/AGENTS.md"'
 
 echo "=== changed skill file: skipped without a terminal, overwritten with --force"
-echo "local edit" >> "$T/web-app/.agents/skills/changes-workflow/planning.md"
-ok "skipped without a terminal" '"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null | grep -q "skip .*planning.md"'
+echo "local edit" >> "$T/web-app/.agents/skills/changes-workflow/workflow.md"
+ok "skipped without a terminal" '"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null | grep -q "skip .*workflow.md"'
 "$SRC/install.sh" --force --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
-ok "overwritten with --force" 'cmp -s "$SRC/.agents/skills/changes-workflow/planning.md" "$T/web-app/.agents/skills/changes-workflow/planning.md"'
+ok "overwritten with --force" 'cmp -s "$SRC/.agents/skills/changes-workflow/workflow.md" "$T/web-app/.agents/skills/changes-workflow/workflow.md"'
 ok "no backup folder" '[ ! -e "$T/web-app/.changes-workflow-backup" ]'
+
+echo "=== files of earlier versions in the skill and templates folders are removed"
+echo "old" > "$T/web-app/.agents/skills/changes-workflow/planning.md"
+echo "old" > "$T/web-app/.changes-workflow/templates/old.md"
+"$SRC/install.sh" --dry-run --repo "$T/web-app" --store "$T/store" </dev/null > "$T/old-dry.txt"
+ok "dry run shows the removal and keeps the files" 'grep -q "remove   .agents/skills/changes-workflow/planning.md" "$T/old-dry.txt" && [ -f "$T/web-app/.agents/skills/changes-workflow/planning.md" ]'
+"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
+ok "old skill file removed" '[ ! -e "$T/web-app/.agents/skills/changes-workflow/planning.md" ]'
+ok "old template removed" '[ ! -e "$T/web-app/.changes-workflow/templates/old.md" ]'
+ok "current skill files kept" 'diff -r "$SRC/.agents/skills/changes-workflow" "$T/web-app/.agents/skills/changes-workflow" >/dev/null'
 
 echo "=== self-contained repo"
 "$SRC/install.sh" --repo "$T/single" </dev/null >/dev/null

@@ -18,8 +18,8 @@
 # Every repository has one, the store too, so a change to the store itself also
 # gets a subfolder.
 #
-# The store holds only a folder for each change (changes/<name>/: proposal.md,
-# spec.md, plan.md, and qa.md and tasks.md for each repository where it is
+# The store holds only a folder for each change (changes/<name>/: proposal.md or
+# problem.md, spec.md, plan.md, and qa.md and tasks.md for each repository where it is
 # built). Only those are committed; the store's own install is excluded like
 # everywhere else.
 #
@@ -399,6 +399,21 @@ remove_old_settings() {
   remove_existing "$TARGET/$OLD_SETTINGS" "$OLD_SETTINGS (replaced by $SETTINGS)"
 }
 
+# Remove files of earlier versions from the folders this script owns: the
+# skill and the templates. An agent could still find and follow such a file,
+# such as an old skill file that nothing links to anymore. Both folders are
+# excluded from git, so the files can't be committed work.
+remove_old_files() {
+  local folder f rel
+  for folder in ".agents/skills/$SKILL" "$DIR/templates"; do
+    [ -d "$TARGET/$folder" ] || continue
+    while IFS= read -r f; do
+      rel="${f#"$TARGET"/}"
+      [ -e "$STAGE/$rel" ] || remove_existing "$f" "$rel (not part of this version)"
+    done < <(find "$TARGET/$folder" -type f ! -name '.DS_Store' | sort)
+  done
+}
+
 # Mention templates put in changes/_templates/ by earlier versions, in the
 # repository or its store; the templates now live in $DIR/templates/. They are
 # not removed: they may be committed.
@@ -521,6 +536,7 @@ install_claude_md
 while IFS= read -r f; do
   copy_file "${f#$STAGE/}"
 done < <(find "$STAGE/.agents/skills/$SKILL" -type f | sort)
+remove_old_files
 link_skill
 report_old_skills
 report_old_templates
