@@ -6,18 +6,18 @@ Each step starts only when the step before it is approved. If an approved docume
 
 Work in the store, on the branch with the change's name. Write no code. Ask for the type, short name and goal if they're missing.
 
-Write the documents as [writing.md](writing.md) says, and get each one approved before the next. Which documents depends on what the change starts from.
+Write the documents as [writing.md](writing.md) says, and get each one approved before the next. Which documents depends on the type.
 
-### A feature, refactoring or other change
+### feat, refactor, perf, test, docs or chore
 
-We want something new or different.
+We want something new or different. Start from the `proposal.md` template.
 
 1. `proposal.md`: why the change is worth doing, and what it is.
 2. `spec.md`: what the system must do when the change is done.
 
-### A problem
+### fix
 
-Something goes wrong, such as a bug or a defect. Start from the symptoms, not from the code. You may run the program and read the code in the repositories, but change nothing there.
+Something goes wrong, such as a bug or a defect. Start from the `problem.md` template, and from the symptoms, not from the code. You may run the program and read the code in the repositories, but change nothing there.
 
 1. `problem.md`:
    - Reproduce the problem, and write down the steps you followed and what you saw. If you can't reproduce it, stop and say so.

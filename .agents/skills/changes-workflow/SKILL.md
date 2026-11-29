@@ -24,7 +24,17 @@ No such folder: this repository doesn't use the workflow. Stop and say it has to
     └── tasks.md    the tasks built there
 ```
 
-The type is `feat`, `fix`, `refactor`, `perf`, `test`, `docs` or `chore`. The folder name is also the branch name, in the store and in each repository.
+The folder name is `<type>-<short-name>`, and it is also the branch name, in the store and in each repository. The type is one of:
+
+- `fix`: something that goes wrong
+- `feat`: something new
+- `refactor`: code restructured, behavior the same
+- `perf`: faster or lighter, behavior the same
+- `test`: tests only
+- `docs`: documentation only
+- `chore`: maintenance, such as tooling or dependencies
+
+A `fix` starts with `problem.md`; every other type starts with `proposal.md`.
 
 When a change folder is missing, the store probably has another branch checked out: say so, and don't create it.
 
