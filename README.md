@@ -8,12 +8,13 @@ All documents of a change live in one folder in the store, with a subfolder for 
 
 ```
 changes/feat-short-name/
-├── proposal.md     why and what, or problem.md: what goes wrong, how to reproduce it, and its cause
+├── proposal.md     a change or something new, and why we want it
+├── problem.md      what goes wrong, how to reproduce it, and its cause
 ├── spec.md         acceptance criteria and requirements
 ├── plan.md         what must exist, and the decisions
 └── web-app/
     ├── qa.md       how it's verified in web-app
-    └── tasks.md    the tasks for web-app, built one at a time
+    └── tasks.md    the steps to build it in web-app, in order, one at a time
 ```
 
 The store is a repository of its own, or a code repository that is its own store. Only the change folders are committed there. Code repositories hold only code.
