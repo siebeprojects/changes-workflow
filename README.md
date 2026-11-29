@@ -8,7 +8,7 @@ All documents of a change live in one folder in the store, with a subfolder for 
 
 ```
 changes/feat-short-name/
-├── proposal.md     why and what (for a fix: steps to reproduce)
+├── proposal.md     why and what, or problem.md: what goes wrong, how to reproduce it, and its cause
 ├── spec.md         acceptance criteria and requirements
 ├── plan.md         what must exist, and the decisions
 └── web-app/
@@ -54,6 +54,7 @@ Options: `--dry-run` shows what would happen, and `--force` overwrites changed f
 - Gives Claude Code access to a separate store through `.claude/settings.local.json`, and sets up that store as its own store, the same as `--repo <store>`.
 - Excludes everything it installs in `.git/info/exclude`. In an `AGENTS.md` or `CLAUDE.md` the repository already commits, only the pointer block and the import line end up in git.
 - Asks before overwriting a file that differs; without a terminal it skips it. No backups are kept.
+- Removes files of earlier versions from the skill folder and `.changes-workflow/templates/`.
 - Removes the `.changes-workflow.yml` of earlier versions, and mentions a `changes/_templates/` folder left in the repository or the store.
 
 ## Tests

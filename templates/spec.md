@@ -2,7 +2,7 @@
 
 <What the system must do, so anyone can check whether the change is done. Not how it is built. Remove this line.>
 
-**Proposal:** [proposal.md](./proposal.md)
+<**Proposal:** [proposal.md](./proposal.md), or **Problem:** [problem.md](./problem.md): keep the one this change has>
 
 ## Acceptance Criteria
 - **AC-001:** <Who can do or see what when the change is done, in one sentence, such as "The user can delete their account with a button in their settings.">
