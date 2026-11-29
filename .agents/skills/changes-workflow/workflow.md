@@ -39,7 +39,7 @@ Work in the repository you were started in, on its branch with the change's name
 1. Read the change (`proposal.md` or `problem.md`, `spec.md`, `plan.md`) and this repository's `qa.md` and `tasks.md`.
 2. Check that all documents are approved. If they aren't, or you're unsure, ask, and build nothing.
 3. Take the given task, or the next open one. Look at the existing code, explain the change you'll make, and wait for approval.
-4. Build only that task, as [code.md](code.md) and [testing.md](testing.md) say. For a problem, fix the cause that `problem.md` names.
+4. Build only that task, as `plan.md` designs it and as [code.md](code.md) and [testing.md](testing.md) say. It may use and extend what earlier tasks built, but build nothing that a later task has to replace. For a problem, fix the cause that `problem.md` names.
 5. Run the new tests and all existing tests. Report a test as passed only if it ran.
 6. Tick the task off in `tasks.md` in the store. Report the changed files, the test results and open issues.
 
