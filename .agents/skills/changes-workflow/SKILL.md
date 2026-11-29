@@ -16,7 +16,8 @@ No such folder: this repository doesn't use the workflow. Stop and say it has to
 
 ```
 <store>/fix-short-name/
-├── proposal.md     why we want it, or problem.md: what goes wrong, and its cause
+├── proposal.md     a change or something new, and why we want it
+├── problem.md      what goes wrong, how to reproduce it, and its cause
 ├── spec.md         acceptance criteria and requirements
 ├── plan.md         what must exist, and the decisions
 └── <repository>/   one per repository where the change is built
@@ -24,17 +25,19 @@ No such folder: this repository doesn't use the workflow. Stop and say it has to
     └── tasks.md    the tasks built there
 ```
 
-The folder name is `<type>-<short-name>`, and it is also the branch name, in the store and in each repository. The type is one of:
+A change is either a proposal or a problem:
 
-- `fix`: something that goes wrong
-- `feat`: something new
-- `refactor`: code restructured, behavior the same
-- `perf`: faster or lighter, behavior the same
-- `test`: tests only
-- `docs`: documentation only
-- `chore`: maintenance, such as tooling or dependencies
+- **Proposal**: we want something new or different. It starts with `proposal.md`.
+  - `feat`: something new
+  - `refactor`: code restructured, behavior the same
+  - `perf`: faster or lighter, behavior the same
+  - `test`: tests only
+  - `docs`: documentation only
+  - `chore`: maintenance, such as tooling or dependencies
+- **Problem**: something goes wrong. It starts with `problem.md`.
+  - `fix`: a bug or a defect
 
-A `fix` starts with `problem.md`; every other type starts with `proposal.md`.
+The folder name is `<type>-<short-name>`, and it is also the branch name, in the store and in each repository.
 
 When a change folder is missing, the store probably has another branch checked out: say so, and don't create it.
 

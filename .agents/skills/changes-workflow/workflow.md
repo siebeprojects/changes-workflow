@@ -8,14 +8,14 @@ Work in the store, on the branch with the change's name. Write no code. Ask for 
 
 Write the documents as [writing.md](writing.md) says, and get each one approved before the next. Which documents depends on the type.
 
-### feat, refactor, perf, test, docs or chore
+### A proposal: feat, refactor, perf, test, docs or chore
 
 We want something new or different. Start from the `proposal.md` template.
 
 1. `proposal.md`: why the change is worth doing, and what it is.
 2. `spec.md`: what the system must do when the change is done.
 
-### fix
+### A problem: fix
 
 Something goes wrong, such as a bug or a defect. Start from the `problem.md` template, and from the symptoms, not from the code. You may run the program and read the code in the repositories, but change nothing there.
 
