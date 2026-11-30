@@ -14,11 +14,10 @@ Name a change by its folder name, as plain text, never as a link.
 
 ## Style
 
-- Write plain English, the way you would explain it to a colleague. Use short, complete sentences that say who or what does something: "The build stops", not "Stopping of the build".
+- Write plain English in short sentences that say who or what does something: "The build stops", not "Stopping of the build".
 - Be exact: say what happens, when and where, and name what it happens to, such as the page, the button or the error. Don't write "the rules" or "correctly" without saying which or how.
 - Put one thing in each item. An item may refer to another one by its number, but still says what must happen.
 - Use the same word for the same thing in all documents.
-- Give an example when that is clearer than more words.
 - Leave out introductions, repetition and filler. When short isn't clear, choose clear.
 
 | Not | But |

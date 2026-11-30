@@ -29,7 +29,7 @@ Something goes wrong, such as a bug or a defect. Start from the `problem.md` tem
 
 Work in the store. Write these documents as [writing.md](writing.md) says, and get each one approved before the next:
 
-1. `plan.md`: what must exist, and the decisions. Choose the solution as [code.md](code.md) says. Every repository the plan names needs `.changes-workflow/config.yml`. If one doesn't have it, stop.
+1. `plan.md`: what must exist, and the decisions. Every repository the plan names needs `.changes-workflow/config.yml`. If one doesn't have it, stop.
 2. `qa.md` and `tasks.md` for each repository, in `<change>/<repository>/`. Plan the tests as [testing.md](testing.md) says.
 
 ## 3. Build
@@ -37,7 +37,7 @@ Work in the store. Write these documents as [writing.md](writing.md) says, and g
 Work in the repository you were started in, on its branch with the change's name. Build one task at a time:
 
 1. Read the change (`proposal.md` or `problem.md`, `spec.md`, `plan.md`) and this repository's `qa.md` and `tasks.md`.
-2. Check that all documents are approved. If they aren't, or you're unsure, ask, and build nothing.
+2. Ask whether all documents are approved, unless you were told so. Until they are, build nothing.
 3. Take the given task, or the next open one. Look at the existing code, explain the change you'll make, and wait for approval.
 4. Build only that task, as `plan.md` designs it and as [code.md](code.md) and [testing.md](testing.md) say. It may use and extend what earlier tasks built, but build nothing that a later task has to replace. For a problem, fix the cause that `problem.md` names.
 5. Run the new tests and all existing tests. Report a test as passed only if it ran.
