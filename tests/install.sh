@@ -10,15 +10,8 @@ ok() { if eval "$2" 2>/dev/null; then echo "ok:   $1"; else echo "FAIL: $1"; FAI
 for d in store web-app docs-site single; do newrepo $d; done
 
 ok "syntax" 'bash -n "$SRC/install.sh"'
-ok "removed option --no-exclude is unknown" '! "$SRC/install.sh" --no-exclude --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null 2>&1'
+ok "removed option --dry-run is unknown" '! "$SRC/install.sh" --dry-run --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null 2>&1'
 ok "--store alone is refused" '! "$SRC/install.sh" --store "$T/store" </dev/null >/dev/null 2>&1'
-
-echo "=== code repo, dry run"
-"$SRC/install.sh" --dry-run --repo "$T/web-app" --store "$T/store" </dev/null > "$T/dry.txt"
-ok "dry run shows the templates" 'grep -q "copy     .changes-workflow/templates/qa.md" "$T/dry.txt"'
-ok "dry run writes nothing in the repo" '[ ! -e "$T/web-app/.changes-workflow" ] && [ ! -e "$T/web-app/AGENTS.md" ]'
-ok "dry run shows the store setup" 'grep -q "^Setting up the store itself" "$T/dry.txt"'
-ok "dry run writes nothing in the store" '[ -z "$(ls -A "$T/store" | grep -vx .git)" ]'
 
 echo "=== code repo"
 "$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
@@ -39,7 +32,8 @@ ok "git sees nothing in the store (all excluded)" '[ -z "$(git -C "$T/store" sta
 ok "AGENTS.md is only the pointer block" '[ "$(head -1 "$T/web-app/AGENTS.md")" = "<!-- changes-workflow:start -->" ] && [ "$(wc -l < "$T/web-app/AGENTS.md" | tr -d " ")" = 4 ]'
 ok "skill identical to the source" 'diff -r "$SRC/.agents/skills/changes-workflow" "$T/web-app/.agents/skills/changes-workflow" >/dev/null'
 ok "git sees nothing (all excluded)" '[ -z "$(git -C "$T/web-app" status --porcelain)" ]'
-ok "rerun is up to date, repo and store" '[ "$("$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null | grep -c "^Done: 0 installed")" = 2 ]'
+"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
+ok "rerun changes nothing, repo and store" '[ -z "$(git -C "$T/web-app" status --porcelain)$(git -C "$T/store" status --porcelain)" ] && [ "$(wc -l < "$T/web-app/AGENTS.md" | tr -d " ")" = 4 ] && [ "$(grep -c "^/" "$T/web-app/.git/info/exclude")" = 6 ]'
 ok "next steps shown once" '[ "$("$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null | grep -c "^Next steps:")" = 1 ]'
 
 echo "=== code repo with committed AGENTS.md and CLAUDE.md"
@@ -51,27 +45,22 @@ ok "pointer block added" 'grep -qxF "<!-- changes-workflow:start -->" "$T/docs-s
 ok "git shows only AGENTS.md and CLAUDE.md as changed" '[ "$(git -C "$T/docs-site" status --porcelain | sort | tr "\n" " ")" = " M AGENTS.md  M CLAUDE.md " ]'
 ok "repository name is the folder name" 'grep -qxF "repository: \"docs-site\"" "$T/docs-site/.changes-workflow/config.yml"'
 
-echo "=== earlier install with the long block -> replaced by the pointer"
+echo "=== an AGENTS.md with an older pointer block -> block replaced"
 newrepo old
 printf '# Rules\n\n<!-- changes-workflow:start -->\n## Change documentation\n- OLD RULE\n<!-- changes-workflow:end -->\n' > "$T/old/AGENTS.md"
 "$SRC/install.sh" --repo "$T/old" --store "$T/store" </dev/null >/dev/null
 ok "old block replaced" '! grep -q "OLD RULE" "$T/old/AGENTS.md" && grep -q "## Changes workflow" "$T/old/AGENTS.md"'
 
-echo "=== changed skill file: skipped without a terminal, overwritten with --force"
+echo "=== changed and extra files in the skill and templates are overwritten"
 echo "local edit" >> "$T/web-app/.agents/skills/changes-workflow/workflow.md"
-ok "skipped without a terminal" '"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null | grep -q "skip .*workflow.md"'
-"$SRC/install.sh" --force --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
-ok "overwritten with --force" 'cmp -s "$SRC/.agents/skills/changes-workflow/workflow.md" "$T/web-app/.agents/skills/changes-workflow/workflow.md"'
-ok "no backup folder" '[ ! -e "$T/web-app/.changes-workflow-backup" ]'
-
-echo "=== files of earlier versions in the skill and templates folders are removed"
+echo "changed" >> "$T/web-app/.changes-workflow/templates/qa.md"
 echo "old" > "$T/web-app/.agents/skills/changes-workflow/planning.md"
 echo "old" > "$T/web-app/.changes-workflow/templates/old.md"
-"$SRC/install.sh" --dry-run --repo "$T/web-app" --store "$T/store" </dev/null > "$T/old-dry.txt"
-ok "dry run shows the removal and keeps the files" 'grep -q "remove   .agents/skills/changes-workflow/planning.md" "$T/old-dry.txt" && [ -f "$T/web-app/.agents/skills/changes-workflow/planning.md" ]'
 "$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null >/dev/null
 ok "old skill file removed" '[ ! -e "$T/web-app/.agents/skills/changes-workflow/planning.md" ]'
 ok "old template removed" '[ ! -e "$T/web-app/.changes-workflow/templates/old.md" ]'
+ok "changed skill file overwritten" 'cmp -s "$SRC/.agents/skills/changes-workflow/workflow.md" "$T/web-app/.agents/skills/changes-workflow/workflow.md"'
+ok "changed template overwritten" 'cmp -s "$SRC/templates/qa.md" "$T/web-app/.changes-workflow/templates/qa.md"'
 ok "current skill files kept" 'diff -r "$SRC/.agents/skills/changes-workflow" "$T/web-app/.agents/skills/changes-workflow" >/dev/null'
 
 echo "=== self-contained repo"
@@ -85,23 +74,9 @@ newrepo other
 "$SRC/install.sh" --repo "$T/other" --store "$T/single" </dev/null >/dev/null
 ok "settings point to the code repo's changes" 'grep -qxF "store: \"../single/changes\"" "$T/other/.changes-workflow/config.yml" && grep -qxF "repository: \"other\"" "$T/other/.changes-workflow/config.yml"'
 
-echo "=== earlier install with .changes-workflow.yml and templates in the store"
-newrepo legacy-store; newrepo legacy
-mkdir -p "$T/legacy-store/changes/_templates"; cp "$SRC/templates/qa.md" "$T/legacy-store/changes/_templates/"
-printf 'store: "../legacy-store/changes"\nrepository: "legacy"\n' > "$T/legacy/.changes-workflow.yml"
-mkdir -p "$T/legacy/.git/info"; printf '/.changes-workflow.yml\n/changes/_templates/\n' >> "$T/legacy/.git/info/exclude"
-"$SRC/install.sh" --repo "$T/legacy" --store "$T/legacy-store" </dev/null > "$T/legacy.txt"
-ok "old settings file removed" '[ ! -e "$T/legacy/.changes-workflow.yml" ] && [ -f "$T/legacy/.changes-workflow/config.yml" ]'
-ok "old exclude lines removed" '! grep -qxF "/.changes-workflow.yml" "$T/legacy/.git/info/exclude" && ! grep -qxF "/changes/_templates/" "$T/legacy/.git/info/exclude"'
-ok "new folder excluded" 'grep -qxF "/.changes-workflow/" "$T/legacy/.git/info/exclude"'
-ok "old templates in the store mentioned, not removed" 'grep -q "legacy-store/changes/_templates/ found" "$T/legacy.txt" && [ -f "$T/legacy-store/changes/_templates/qa.md" ]'
-
-echo "=== review fixes"
-echo "changed" >> "$T/web-app/.changes-workflow/templates/qa.md"
-"$SRC/install.sh" --repo "$T/web-app" --store "$T/store" </dev/null > "$T/skip.txt"
-ok "skipped template is one line in the summary" 'grep -qxF "  - .changes-workflow/templates/qa.md" "$T/skip.txt"'
-mkdir -p "$T/not-a-repo"
-ok "warns when the store is not a git repository" '"$SRC/install.sh" --dry-run --repo "$T/web-app" --store "$T/not-a-repo" </dev/null | grep -q "is not a git repository; check the --store path"'
+echo "=== warnings and temporary files"
+mkdir -p "$T/not-a-repo"; newrepo scratch
+ok "warns when the store is not a git repository" '"$SRC/install.sh" --repo "$T/scratch" --store "$T/not-a-repo" </dev/null | grep -q "is not a git repository; check the --store path"'
 before=$(ls "${TMPDIR:-/tmp}" | wc -l)
 "$SRC/install.sh" --repo "$T/docs-site" --store "$T/store" </dev/null >/dev/null
 after=$(ls "${TMPDIR:-/tmp}" | wc -l)

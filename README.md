@@ -45,7 +45,7 @@ Start your agent in the repository you work on, and name the change. It reads th
 
 With `--store`, the store is set up as its own store too, so an agent can also work in the store. That install is local and excluded as well: only the change folders are committed there.
 
-Options: `--dry-run` shows what would happen, and `--force` overwrites changed files without asking. Run it again to update.
+Run it again to update.
 
 ## What the script does
 
@@ -54,9 +54,7 @@ Options: `--dry-run` shows what would happen, and `--force` overwrites changed f
 - Adds the pointer block to `AGENTS.md`, or creates `AGENTS.md` with only that block, and makes `CLAUDE.md` import `AGENTS.md`. The rest of these files is kept.
 - Gives Claude Code access to a separate store through `.claude/settings.local.json`, and sets up that store as its own store, the same as `--repo <store>`.
 - Excludes everything it installs in `.git/info/exclude`. In an `AGENTS.md` or `CLAUDE.md` the repository already commits, only the pointer block and the import line end up in git.
-- Asks before overwriting a file that differs; without a terminal it skips it. No backups are kept.
-- Removes files of earlier versions from the skill folder and `.changes-workflow/templates/`.
-- Removes the `.changes-workflow.yml` of earlier versions, and mentions a `changes/_templates/` folder left in the repository or the store.
+- Overwrites the files it owns, without asking or keeping backups: `config.yml`, the skill and the templates. Make lasting changes to them in this repository, not in an installed copy.
 
 ## Tests
 
