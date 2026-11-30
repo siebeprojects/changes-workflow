@@ -1,6 +1,6 @@
 # changes-workflow
 
-A small workflow for building software with AI agents: think first, build small. Each change gets a few short documents, and agents plan, build and review from them.
+A small, spec-first workflow for building software with AI agents: think first, build small. Each change gets a few short documents, and agents plan, build and review from them.
 
 ## How it works
 
@@ -35,6 +35,8 @@ repository: "web-app"
 ```
 
 Start your agent in the repository you work on, and name the change. It reads the change from the store, and its own `qa.md` and `tasks.md` from the subfolder with its name. Check out the change's branch in the store first.
+
+Not every change needs change documents. A small change, such as a one-line fix, can go straight to a branch and a pull request.
 
 ## Installing
 

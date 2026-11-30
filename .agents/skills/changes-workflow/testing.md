@@ -18,5 +18,6 @@ Test each case at one level: the acceptance criteria with functional tests, the 
 
 ## Every test
 
+- Its name says the behavior it checks, such as "a site with errors stops the build and lists every problem once", not "errors test". Together, the names describe what the system does.
 - For a fix, it follows the steps to reproduce, and fails without the fix.
 - When it fails only sometimes, find the cause. Don't retry it.
