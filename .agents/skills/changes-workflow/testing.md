@@ -18,9 +18,5 @@ Test each case at one level: the acceptance criteria with functional tests, the 
 
 ## Every test
 
-- It checks one behavior, and its name says which: "a site with errors stops the build and lists every problem once", not "errors test".
-- It sets up, does one thing, and checks the result.
-- It runs on its own, in any order, and removes what it created.
-- It waits for a sign, such as a printed line or a written file, with a timeout. It never waits a fixed time.
 - For a fix, it follows the steps to reproduce, and fails without the fix.
 - When it fails only sometimes, find the cause. Don't retry it.
