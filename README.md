@@ -2,6 +2,35 @@
 
 A small, spec-first workflow for building software with AI agents: think first, build small. Each change gets a few short documents, and agents plan, build and review from them.
 
+## Flow
+
+A change moves through the steps in order. Each document is approved before the next step starts, so no code is written before every document is approved.
+
+```
+proposal.md / problem.md   why we want it, or what goes wrong and its cause
+  │
+  ▼
+spec.md                    acceptance criteria and requirements
+  │
+  ▼
+plan.md                    what must exist, and the decisions
+  │
+  ▼
+qa.md + tasks.md           how it's verified, and the tasks, per repository
+  │
+  ▼
+build                      one task at a time, each one approved before it's built
+  │
+  ▼
+test                       every check in qa.md, results in the pull request
+  │
+  ▼
+review                     findings go back to build
+  │
+  ▼
+sign-off                   no findings left
+```
+
 ## How it works
 
 All documents of a change live in one folder in the store, with a subfolder for each repository where it's built:
